@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harsh Rajput · Freelance Web Developer (Delhi, remote worldwide)</title>
+<meta name="description" content="Fast, mobile-first websites and web apps for businesses and startups. Full-stack developer: React, Next.js, Node.js. Production app on Vande Bharat trains, code merged into Adobe React Spectrum.">
+<meta property="og:title" content="Harsh Rajput · Freelance Web Developer">
+<meta property="og:description" content="Websites and web apps that bring you customers. Free design preview in 48 hours.">
+<meta property="og:image" content="https://harshrajput018.github.io/img/og.jpg">
+<meta property="og:url" content="https://harshrajput018.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23111'/><text x='50%' y='58%' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23ffb547'>HR</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#121212;--muted:#5d5d58;--line:#e8e5de;--card:#fff;--acc:#ff6b2c;--acc2:#fff1e8;--ok:#1a7f4b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;text-decoration:none;font-size:17px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px;font-weight:500}nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:12px;padding:13px 20px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wa{background:#1fae54}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.sm{padding:9px 14px;font-size:14px}
+.hero{padding-top:84px;padding-bottom:60px}
+.avail{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+h1{font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:26px 0 22px;max-width:14ch}
+h1 em,h2 em{font-family:"Instrument Serif",serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--acc)}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:60ch;margin-bottom:32px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.proof div{background:#fff;padding:20px 22px}
+.proof b{display:block;font-size:15px}.proof span{font-size:14px;color:var(--muted)}
+section{padding:90px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:20ch}
+.sub{color:var(--muted);font-size:18px;max-width:60ch;margin:16px 0 44px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.svc .ic{font-size:26px;margin-bottom:14px}
+.svc h3{font-size:18px;margin-bottom:8px;letter-spacing:-.01em}.svc p{color:var(--muted);font-size:15px}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:.2s}
+.proj:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(0,0,0,.35)}
+.shot{aspect-ratio:16/10;background:#eee;overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.proj .body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.proj h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.proj p{color:var(--muted);font-size:15px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:600;background:#f3f1ec;border-radius:999px;padding:4px 10px}
+.go{margin-top:16px;font-weight:700;font-size:14px;color:var(--acc)}
+.featured{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr;background:#121212;color:#fff;border:0}
+.featured .shot{aspect-ratio:auto;border:0;background:linear-gradient(135deg,#1d2b3a,#0f1720);display:grid;place-items:center;padding:30px}
+.featured p{color:#b9b9b3}.featured .tag{color:#ffb547}.featured .chips span{background:#262626;color:#ddd}
+.phone{width:210px;border-radius:28px;border:8px solid #2b2b2b;background:#0f172a;padding:14px;color:#e5e7eb;font-size:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.phone .h{font-weight:700;font-size:12px;margin-bottom:10px;display:flex;justify-content:space-between}
+.phone .tile{background:#1e293b;border-radius:10px;padding:9px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:#14532d;color:#86efac}.pill.r{background:#7f1d1d;color:#fecaca}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
+.steps li::before{content:"0" counter(s);font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;color:var(--acc);display:block;line-height:1;margin-bottom:10px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}.steps span{color:var(--muted);font-size:15px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column}
+.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan h3{font-size:19px}.plan .for{color:var(--muted);font-size:14px;margin:4px 0 18px}.plan.hot .for{color:#a8a8a2}
+.amt{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}.amt small{font-size:15px;font-weight:500;color:var(--muted)}.plan.hot .amt small{color:#a8a8a2}
+.usd{font-size:14px;color:var(--muted);margin-top:6px}.plan.hot .usd{color:#a8a8a2}
+.plan ul{list-style:none;margin:22px 0 26px;flex:1}.plan li{padding:7px 0;font-size:15px;display:flex;gap:10px}.plan li::before{content:"✓";color:var(--ok);font-weight:800}.plan.hot li::before{color:#4ade80}
+.plan.hot .btn{background:var(--acc)}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:start}
+.facts{display:grid;gap:14px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.fact b{display:block}.fact span{color:var(--muted);font-size:15px}
+.fact a{color:var(--acc);font-weight:600}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:22px;color:var(--muted)}details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:10px;max-width:70ch}
+.contact{background:var(--ink);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+.contact h2{color:#fff}.contact .sub{color:#b5b5ae}
+.contact form{display:grid;gap:12px}
+.contact label{font-size:13px;font-weight:600;color:#ccc;display:grid;gap:6px}
+.contact input,.contact select,.contact textarea{font:15px Inter,sans-serif;padding:13px 14px;border-radius:12px;border:1px solid #333;background:#1c1c1c;color:#fff}
+.contact textarea{min-height:96px;resize:vertical}
+footer{padding:40px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fae54;display:grid;place-items:center;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+@media(max-width:900px){nav ul{display:none}.proof,.svc,.steps{grid-template-columns:1fr 1fr}.work,.price,.about,.contact{grid-template-columns:1fr}.featured{grid-column:auto;grid-template-columns:1fr}.contact{padding:32px 22px}section{padding:64px 0}}
+@media(max-width:520px){.proof,.svc,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#"><span class="dot" aria-hidden="true"></span>Harsh Rajput</a>
+  <ul><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li></ul>
+  <a class="btn sm" href="#contact">Get a free preview</a>
+</nav></div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="avail"><span class="dot" aria-hidden="true"></span>Taking 2 new projects this month · Delhi / remote worldwide</span>
+  <h1>Websites that <em>bring you</em> customers.</h1>
+  <p class="lead">I'm Harsh, a full-stack developer. I build <b>fast, mobile-first websites and web apps</b> for businesses and startups, with WhatsApp booking, lead forms, dashboards and payments. I've shipped a production app used on <b>Vande Bharat trains</b>, and my code is <b>merged into Adobe's React Spectrum</b>.</p>
+  <div class="cta">
+    <a class="btn wa" data-wa href="https://wa.me/917827960243?text=Hi%20Harsh%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+      Chat on WhatsApp</a>
+    <a class="btn line" href="#work">See my work</a>
+  </div>
+  <div class="proof">
+    <div><b>Production app</b><span>Real-time train controls for Vande Bharat trainsets</span></div>
+    <div><b>Adobe open source</b><span>PR #11052 merged into React Spectrum</span></div>
+    <div><b>Ex-Infosys</b><span>Specialist Programmer, enterprise AI platform</span></div>
+    <div><b>Free preview in 48 h</b><span>See your homepage before you pay anything</span></div>
+  </div>
+</div>
+
+<section id="services"><div class="wrap">
+  <p class="eyebrow">What I build</p>
+  <h2>One developer, from <em>design</em> to launch.</h2>
+  <p class="sub">You talk to the person who writes the code. No agency layers, no hand-offs, and a fixed price before we start.</p>
+  <div class="svc">
+    <article><div class="ic" aria-hidden="true">🏪</div><h3>Business websites</h3><p>Clinics, cafés, gyms, coaching centres, real estate. Bookings and enquiries go straight to your WhatsApp, and you show up on Google Maps.</p></article>
+    <article><div class="ic" aria-hidden="true">🚀</div><h3>Landing pages</h3><p>For launches, ads and products: one page built to convert, loading in under a second, with analytics wired in.</p></article>
+    <article><div class="ic" aria-hidden="true">📊</div><h3>Web apps &amp; dashboards</h3><p>Admin panels, booking systems, SaaS MVPs, internal tools. React / Next.js, Node.js, Postgres, auth and payments.</p></article>
+    <article><div class="ic" aria-hidden="true">⚡</div><h3>Fix &amp; speed up</h3><p>Slow WordPress or Wix site? I fix speed, mobile layout, SEO basics and accessibility, or move you to something faster.</p></article>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow">Selected work</p>
+  <h2>Click any of these. <em>They're live.</em></h2>
+  <p class="sub">The business sites below are concept projects, built for fictional brands to show what yours could look like. The rest is engineering work I've shipped.</p>
+  <div class="work">
+    <article class="proj featured">
+      <div class="shot" aria-hidden="true">
+        <div class="phone"><div class="h"><span>Coach C-04</span><span>● Live</span></div>
+          <div class="tile"><span>AC · Zone 1</span><span class="pill">24°C</span></div>
+          <div class="tile"><span>Lighting</span><span class="pill">ON</span></div>
+          <div class="tile"><span>CCTV cam 3</span><span class="pill">OK</span></div>
+          <div class="tile"><span>Door fault D2</span><span class="pill r">ALERT</span></div>
+          <div class="tile"><span>Emergency alarm</span><span class="pill">Clear</span></div>
+        </div>
+      </div>
+      <div class="body">
+        <span class="tag">Client work · Primus Softech · 2026</span>
+        <h3>Train monitoring app for Vande Bharat trainsets</h3>
+        <p>A production cross-platform app that lets train staff monitor and control AC, lighting, CCTV, fault diagnostics and emergency alarms in real time. I built the app, the Node.js APIs behind its live dashboards, and a one-click Android release pipeline. (Illustration only: the real app is under NDA.)</p>
+        <div class="chips"><span>Ionic React</span><span>TypeScript</span><span>Capacitor</span><span>Node.js</span><span>SQL Server</span><span>GitHub Actions</span></div>
+      </div>
+    </article>
+
+    <a class="proj" href="work/clinic/" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-clinic.jpg" alt="Screenshot of the BrightSmile dental clinic website" loading="lazy"></div>
+      <div class="body"><span class="tag">Concept · Healthcare</span><h3>BrightSmile Dental Studio</h3><p>A clinic website with clear treatment prices, an appointment slot picker and FAQs that answer patients before they call.</p><div class="chips"><span>Booking flow</span><span>Mobile-first</span><span>Local SEO</span></div><span class="go">Open live site →</span></div>
+    </a>
+    <a class="proj" href="work/cafe/" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-cafe.jpg" alt="Screenshot of the Ember and Oak café website" loading="lazy"></div>
+      <div class="body"><span class="tag">Concept · Restaurant</span><h3>Ember &amp; Oak Café</h3><p>A tabbed menu, a WhatsApp table booking that drops straight into the owner's chat, opening hours and a map.</p><div class="chips"><span>WhatsApp booking</span><span>Menu</span><span>Google Maps</span></div><span class="go">Open live site →</span></div>
+    </a>
+    <a class="proj" href="work/gym/" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-gym.jpg" alt="Screenshot of the Forge Strength Club gym website" loading="lazy"></div>
+      <div class="body"><span class="tag">Concept · Fitness</span><h3>Forge Strength Club</h3><p>A bold gym site with a monthly/yearly pricing toggle, a class timetable and a free-trial lead form for the sales team.</p><div class="chips"><span>Lead capture</span><span>Pricing toggle</span><span>Brand design</span></div><span class="go">Open live site →</span></div>
+    </a>
+    <a class="proj" href="https://inkboard-eight.vercel.app" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-inkboard.jpg" alt="Screenshot of the Inkboard multiplayer whiteboard" loading="lazy"></div>
+      <div class="body"><span class="tag">Web app · Real-time</span><h3>Inkboard: multiplayer whiteboard</h3><p>A collaborative canvas with shapes, ink, sticky notes, live cursors and offline support. Edits from several people merge without conflicts.</p><div class="chips"><span>React</span><span>Canvas 2D</span><span>Yjs CRDTs</span><span>IndexedDB</span></div><span class="go">Open live app →</span></div>
+    </a>
+    <a class="proj" href="https://gridline-roan-phi.vercel.app" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-gridline.jpg" alt="Screenshot of the Gridline data grid" loading="lazy"></div>
+      <div class="body"><span class="tag">Web app · Dashboards</span><h3>Gridline: 100,000-row data grid</h3><p>Scrolls 1.2 million cells at 60 fps, with sorting and filtering in a background worker, inline editing and CSV export. The engine behind serious admin panels.</p><div class="chips"><span>React</span><span>TypeScript</span><span>Web Workers</span></div><span class="go">Open live app →</span></div>
+    </a>
+    <a class="proj" href="https://halo-ui-ruby.vercel.app" target="_blank" rel="noopener">
+      <div class="shot"><img src="img/shot-halo.jpg" alt="Screenshot of the Halo UI component library" loading="lazy"></div>
+      <div class="body"><span class="tag">Design system · Accessibility</span><h3>Halo UI: accessible components</h3><p>Dialogs, menus, comboboxes, tabs and toasts that work with a keyboard and screen readers, tested in Chrome, Firefox and Safari.</p><div class="chips"><span>React</span><span>Lit</span><span>WAI-ARIA</span><span>axe-core</span></div><span class="go">Open live docs →</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section id="process" style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow">How it works</p>
+  <h2>See it <em>before</em> you pay.</h2>
+  <p class="sub">Most projects go live in 7–14 days.</p>
+  <ol class="steps">
+    <li><b>15-minute call</b><span>On WhatsApp or Meet: your business, your customers and what the site must do.</span></li>
+    <li><b>Free preview in 48 h</b><span>I design your homepage and send a live link. You pay nothing if you don't like it.</span></li>
+    <li><b>Build &amp; review</b><span>50% advance. A daily preview link, and two rounds of changes included.</span></li>
+    <li><b>Launch + 30 days support</b><span>Domain, hosting, Google Business, analytics. Bugs fixed free for 30 days.</span></li>
+  </ol>
+</div></section>
+
+<section id="pricing" style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow">Pricing</p>
+  <h2>Fixed prices. <em>No surprises.</em></h2>
+  <p class="sub">Starting prices. You get an exact quote after our call, before any payment.</p>
+  <div class="price">
+    <div class="plan"><h3>Landing page</h3><p class="for">For a launch, an ad campaign or a single offer</p><div class="amt">₹12,000<small> onwards</small></div><div class="usd">International: from $250</div>
+      <ul><li>One page, custom design</li><li>Lead form → WhatsApp / email</li><li>Mobile-first, loads in &lt;1 s</li><li>Analytics + basic SEO</li><li>Delivered in ~5 days</li></ul><a class="btn line" href="#contact">Get a quote</a></div>
+    <div class="plan hot"><h3>Business website</h3><p class="for">For clinics, cafés, gyms, schools, agencies</p><div class="amt">₹25,000<small> onwards</small></div><div class="usd">International: from $500</div>
+      <ul><li>Up to 6 pages</li><li>Booking / enquiry system</li><li>Google Maps + Business profile</li><li>Edit text &amp; photos yourself</li><li>Domain, hosting &amp; SSL set up</li><li>30 days free support</li></ul><a class="btn" href="#contact">Get a free preview</a></div>
+    <div class="plan"><h3>Web app / MVP</h3><p class="for">For startups and internal tools</p><div class="amt">₹60,000<small> onwards</small></div><div class="usd">International: from $1,200</div>
+      <ul><li>Login, roles, admin panel</li><li>Database + API</li><li>Payments (Razorpay / Stripe)</li><li>Dashboards &amp; reports</li><li>Tests + CI deploys</li></ul><a class="btn line" href="#contact">Discuss your idea</a></div>
+  </div>
+  <p class="note">Payment: 50% to start, 50% at launch. Need ongoing changes? Monthly care plans from ₹3,000 / $60.</p>
+</div></section>
+
+<section id="about" style="padding-top:20px"><div class="wrap about">
+  <div>
+    <p class="eyebrow">About</p>
+    <h2>An engineer, not just a <em>template</em> installer.</h2>
+    <p class="sub">B.Tech in Computer Science (GGSIPU, Delhi). I've built enterprise AI services at Infosys, shipped a production app for Indian Railways' Vande Bharat trains at Primus Softech, and had accessibility fixes merged into Adobe open source. For your site, that means it's fast, secure, works for every visitor, and doesn't break when you grow.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Stack</b><span>React, Next.js, TypeScript, Node.js, Python, PostgreSQL, Tailwind, Supabase, AWS, Vercel</span></div>
+    <div class="fact"><b>Open source</b><span>Merged into Adobe React Spectrum: <a href="https://github.com/adobe/react-spectrum/pull/11052" target="_blank" rel="noopener">PR #11052</a> · open pull requests to Microsoft Fluent UI</span></div>
+    <div class="fact"><b>Code</b><span><a href="https://github.com/harshrajput018" target="_blank" rel="noopener">github.com/harshrajput018</a></span></div>
+    <div class="fact"><b>Working hours</b><span>IST, with overlap for UK/EU mornings and US evenings</span></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions clients ask.</h2>
+  <div style="margin-top:28px">
+    <details><summary>Do I own the website and the code?</summary><p>Yes, 100%. The domain is registered in your name, and you get the full code and every login at launch.</p></details>
+    <details><summary>What about hosting costs?</summary><p>Most business sites run on free or near-free hosting (Vercel, Netlify, Cloudflare). You only pay for the domain, about ₹800–1,200 a year.</p></details>
+    <details><summary>Can I update the site myself?</summary><p>Yes. I can add a simple editor for text, photos, prices and menus, and show you how to use it in a 15-minute call.</p></details>
+    <details><summary>I already have a website. Can you improve it?</summary><p>Yes. Send me the link and I'll reply with a free 5-point audit covering speed, mobile, SEO, enquiries and design, with what I'd fix first.</p></details>
+    <details><summary>Do you work with clients outside India?</summary><p>Yes. I work remotely with async updates, invoice in USD and take payment via Wise, PayPal or bank transfer.</p></details>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:20px"><div class="wrap">
+  <div class="contact">
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2>Get your free homepage <em>preview</em>.</h2>
+      <p class="sub">Tell me about your business. Within 48 hours you'll get a live link to a homepage designed for you, free.</p>
+      <div class="cta">
+        <a class="btn wa" data-wa href="https://wa.me/917827960243?text=Hi%20Harsh%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener">WhatsApp +91 78279 60243</a>
+        <a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="mailto:harshrajput18@gmail.com?subject=Website%20project">harshrajput18@gmail.com</a>
+      </div>
+    </div>
+    <form id="brief">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Business / website<input name="biz" required placeholder="e.g. Sharma Dental, Gurugram"></label>
+      <label>What do you need?<select name="need"><option>Business website</option><option>Landing page</option><option>Web app / MVP</option><option>Fix my current site</option></select></label>
+      <label>Anything else?<textarea name="msg" placeholder="Budget, deadline, sites you like…"></textarea></label>
+      <button class="btn" style="background:var(--acc)" type="submit">Send on WhatsApp →</button>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<div class="wrap"><footer><span>© 2026 Harsh Rajput · Freelance web developer · New Delhi, India</span><span><a href="https://github.com/harshrajput018">GitHub</a> · <a href="https://www.linkedin.com/in/harsh-rajput-0542a4185">LinkedIn</a></span></footer></div>
+<a class="float" data-wa href="https://wa.me/917827960243?text=Hi%20Harsh%2C%20I%20need%20a%20website%20for%20my%20business." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg></a>
+<script>
+document.getElementById('brief').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+const t=`Hi Harsh, I'm ${f.get('name')} from ${f.get('biz')}. I need: ${f.get('need')}.${f.get('msg')?' '+f.get('msg'):''}`;
+window.open('https://wa.me/917827960243?text='+encodeURIComponent(t),'_blank','noopener')};
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge Strength Club · Noida (concept site)</title>
+<meta name="description" content="Concept website for a fictional gym, designed and built by Harsh Rajput.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#151517;--ink:#f3f3f0;--muted:#9a9a96;--acc:#d4ff3a;--line:#26262a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.concept{background:var(--acc);color:#111;font-size:13px;text-align:center;padding:8px 12px;font-weight:500}.concept a{color:#111;font-weight:700}
+header{position:absolute;left:0;right:0;z-index:5}
+nav{max-width:1180px;margin:auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.04em;text-decoration:none}.logo span{color:var(--acc)}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.06em}nav ul a{text-decoration:none}
+.btn{display:inline-block;background:var(--acc);color:#111;border:0;padding:14px 26px;font:700 14px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);clip-path:none}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,11,12,.35),rgba(11,11,12,.95)),url(../../img/gym1.jpg) center/cover}
+.hero div{max-width:1180px;margin:auto;width:100%;padding:0 20px 80px}
+.hero h1{font-family:Anton,sans-serif;font-size:clamp(56px,11vw,150px);line-height:.92;text-transform:uppercase}
+.hero h1 span{color:var(--acc)}
+.hero p{max-width:52ch;color:#cfcfca;font-size:18px;margin:20px 0 28px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.ticker{background:var(--acc);color:#111;overflow:hidden;white-space:nowrap;font-family:Anton,sans-serif;font-size:22px;padding:10px 0}
+.ticker span{display:inline-block;animation:t 22s linear infinite}
+@keyframes t{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none}}
+section{max-width:1180px;margin:auto;padding:90px 20px}
+h2{font-family:Anton,sans-serif;font-size:clamp(38px,6vw,64px);text-transform:uppercase;line-height:1}
+.sub{color:var(--muted);margin:12px 0 40px;max-width:58ch}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat article{background:var(--card);border:1px solid var(--line);padding:28px}
+.feat b{font-family:Anton,sans-serif;font-size:44px;color:var(--acc);display:block;line-height:1}
+.feat h3{margin:12px 0 6px;font-size:18px}.feat p{color:var(--muted);font-size:15px}
+.toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);padding:4px;margin-bottom:28px}
+.toggle button{background:none;border:0;color:var(--muted);font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:10px 18px;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--acc);color:#111}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plan{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--acc);position:relative}
+.plan.hot::before{content:"MOST POPULAR";position:absolute;top:-12px;left:30px;background:var(--acc);color:#111;font-size:11px;font-weight:800;padding:4px 10px;letter-spacing:.08em}
+.plan h3{font-family:Anton,sans-serif;font-size:28px;text-transform:uppercase}
+.price{font-family:Anton,sans-serif;font-size:52px;margin:10px 0 2px}.price small{font-family:Inter;font-size:15px;color:var(--muted)}
+.plan ul{list-style:none;margin:18px 0 26px;flex:1}.plan li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.plan li::before{content:"✓ ";color:var(--acc);font-weight:800}
+.save{color:var(--acc);font-size:13px;font-weight:700;min-height:20px}
+.sched{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sched img{width:100%;aspect-ratio:4/5;object-fit:cover}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:13px 8px;border-bottom:1px solid var(--line)}th{color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.cta{background:linear-gradient(90deg,rgba(11,11,12,.95),rgba(11,11,12,.6)),url(../../img/gym3.jpg) center/cover;padding:80px 40px}
+.cta form{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;max-width:620px}
+.cta input{flex:1;min-width:180px;font:15px Inter,sans-serif;padding:14px;border:1px solid var(--line);background:#111;color:var(--ink)}
+.msg{margin-top:14px;color:var(--acc);font-weight:600}
+footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}footer a{color:var(--acc)}
+@media(max-width:860px){nav ul{display:none}.feat,.plans,.sched{grid-template-columns:1fr}.cta{padding:50px 22px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept website for a fictional gym, designed &amp; built by <a href="../../">Harsh Rajput</a>. Want one like this? <a href="../../#contact">Get in touch</a></div>
+<header><nav><a class="logo" href="#">FORGE<span>.</span></a><ul><li><a href="#why">Why Forge</a></li><li><a href="#plans">Plans</a></li><li><a href="#classes">Classes</a></li></ul><a class="btn" href="#trial">Free trial</a></nav></header>
+<main>
+<div class="hero"><div>
+  <h1>Built<br>for <span>strong.</span></h1>
+  <p>A 9,000 sq ft strength club in Sector 18, Noida (fictional): Olympic platforms, coached small-group classes and a coach who tracks your lifts every week.</p>
+  <div class="row"><a class="btn" href="#trial">Claim free 3-day pass</a><a class="btn out" href="#plans">See plans</a></div>
+</div></div>
+<div class="ticker" aria-hidden="true"><span>STRENGTH ★ CONDITIONING ★ MOBILITY ★ HYROX PREP ★ POWERLIFTING ★ STRENGTH ★ CONDITIONING ★ MOBILITY ★ HYROX PREP ★ POWERLIFTING ★ </span></div>
+
+<section id="why">
+  <h2>Why Forge</h2>
+  <p class="sub">No mirrors-and-machines chain gym. Every member gets a plan and someone who checks it.</p>
+  <div class="feat">
+    <article><b>01</b><h3>A coach-built plan</h3><p>A movement assessment on day one and a 12-week programme in the app, adjusted every month.</p></article>
+    <article><b>02</b><h3>Real equipment</h3><p>6 Eleiko platforms, calibrated plates, sleds, rowers and a 30 m turf track.</p></article>
+    <article><b>03</b><h3>Open 5 am – 11 pm</h3><p>Plus app check-in, so you can see how crowded it is before you leave home.</p></article>
+  </div>
+</section>
+
+<section id="plans">
+  <h2>Membership</h2>
+  <p class="sub">No joining fee this month. Freeze your plan for up to 30 days a year.</p>
+  <div class="toggle" role="group" aria-label="Billing period"><button aria-pressed="true" data-m="1">Monthly</button><button aria-pressed="false" data-m="12">Yearly</button></div>
+  <div class="plans" id="plans-list"></div>
+</section>
+
+<section id="classes">
+  <div class="sched">
+    <img src="../../img/gym2.jpg" alt="Woman doing core work on a mat in a bright studio" loading="lazy">
+    <div>
+      <h2>This week's classes</h2>
+      <p class="sub">Max 10 people per class. Book in the app.</p>
+      <table><thead><tr><th>Time</th><th>Class</th><th>Days</th></tr></thead><tbody>
+        <tr><td>6:00 am</td><td>Strength Foundations</td><td>Mon · Wed · Fri</td></tr>
+        <tr><td>7:15 am</td><td>HYROX Engine</td><td>Tue · Thu · Sat</td></tr>
+        <tr><td>6:30 pm</td><td>Barbell Club</td><td>Mon · Wed · Fri</td></tr>
+        <tr><td>7:45 pm</td><td>Mobility Reset</td><td>Tue · Thu</td></tr>
+        <tr><td>9:00 am</td><td>Women's Strength</td><td>Sat · Sun</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="trial"><div class="cta">
+  <h2>Try 3 days free</h2>
+  <p class="sub" style="margin-bottom:0">Leave your number and a coach will call you within an hour to book your first session.</p>
+  <form id="lead"><label class="sr" style="position:absolute;left:-9999px" for="ph">Mobile number</label><input id="nm" placeholder="Your name" required aria-label="Your name"><input id="ph" placeholder="Mobile number" inputmode="tel" required pattern="[0-9 +]{10,14}"><button class="btn">Get my pass</button></form>
+  <div class="msg" id="msg" role="status"></div>
+</div></section>
+</main>
+<footer>Forge Strength Club is a fictional gym. Website concept by <a href="../../">Harsh Rajput</a>, freelance web developer.</footer>
+<script>
+const P=[["Basic",2499,["Gym floor access","App programme","Locker"]],["Coached",4499,["Everything in Basic","Unlimited classes","Monthly assessment","Nutrition guide"],1],["1-on-1",11999,["Everything in Coached","12 PT sessions / month","WhatsApp coach access","Body composition scans"]]];
+const L=document.getElementById('plans-list');
+function draw(m){L.innerHTML=P.map(([n,p,f,h])=>{const total=m==12?Math.round(p*10):p;return`<div class="plan ${h?'hot':''}"><h3>${n}</h3><div class="price">₹${total.toLocaleString('en-IN')}<small>/${m==12?'year':'month'}</small></div><div class="save">${m==12?'2 months free':''}</div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#trial">Start with a free trial</a></div>`}).join('');
+document.querySelectorAll('.toggle button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==m))}
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>draw(b.dataset.m));draw(1);
+document.getElementById('lead').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent=`✓ Demo: ${document.getElementById('nm').value}, on a live site this lead goes straight to the gym's WhatsApp and Google Sheet.`;e.target.reset()};
+</script>
+</body>
+</html>

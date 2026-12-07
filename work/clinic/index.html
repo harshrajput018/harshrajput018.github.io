@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrightSmile Dental Studio · Gurugram (concept site)</title>
+<meta name="description" content="Concept website for a fictional dental clinic, designed and built by Harsh Rajput.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0c2a3a;--muted:#557080;--brand:#0e8f8a;--brand2:#e6f6f5;--bg:#fff;--line:#e3edf0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.concept{background:var(--ink);color:#d8eef0;font-size:13px;text-align:center;padding:8px 12px}.concept a{color:#7fe0d9}
+.top{background:var(--brand2);font-size:14px;color:var(--muted)}
+.top div{max-width:1140px;margin:auto;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+nav{max-width:1140px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:15px}nav ul a{text-decoration:none}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 22px;font:700 15px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.light{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.hero{max-width:1140px;margin:auto;padding:56px 20px 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--brand2);color:var(--brand);font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(36px,5.4vw,60px);line-height:1.08;letter-spacing:-.03em;margin:18px 0}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);font-size:18px;max-width:48ch;margin-bottom:28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:28px}
+.badge{position:absolute;left:-22px;bottom:28px;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -12px rgba(12,42,58,.3);font-size:14px}
+.badge b{display:block;font-size:22px;color:var(--brand)}
+.trust{background:var(--ink);color:#fff}
+.trust div{max-width:1140px;margin:auto;padding:26px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.trust b{display:block;font-size:26px}.trust span{font-size:14px;opacity:.75}
+section{max-width:1140px;margin:auto;padding:80px 20px}
+h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:36px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{border:1px solid var(--line);border-radius:20px;padding:26px;transition:.2s}
+.svc:hover{border-color:var(--brand);transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(14,143,138,.5)}
+.svc .ic{width:46px;height:46px;border-radius:12px;background:var(--brand2);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+.svc h3{font-size:18px;margin-bottom:6px}.svc p{color:var(--muted);font-size:15px}
+.svc .from{margin-top:12px;font-weight:700;color:var(--brand);font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split img{width:100%;border-radius:24px;aspect-ratio:4/3;object-fit:cover}
+.steps{list-style:none;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:14px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--muted);font-size:15px}
+.book{background:var(--brand2);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+form{display:grid;gap:12px}
+label{font-weight:700;font-size:13px;display:grid;gap:6px}
+input,select{font:15px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:600 14px "Plus Jakarta Sans",sans-serif;cursor:pointer;color:var(--ink)}
+.slots button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.ok{display:none;background:#fff;border-radius:14px;padding:16px;font-weight:600;color:var(--brand)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--muted);margin-top:8px}
+footer{background:var(--ink);color:#b9ccd4;text-align:center;padding:30px 20px;font-size:14px}footer a{color:#7fe0d9}
+@media(max-width:860px){nav ul{display:none}.hero,.split,.book{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.trust div{grid-template-columns:1fr 1fr}.badge{left:12px}.book{padding:24px}}
+</style>
+</head>
+<body>
+<div class="concept">Concept website for a fictional clinic, designed &amp; built by <a href="../../">Harsh Rajput</a>. Want one like this? <a href="../../#contact">Get in touch</a></div>
+<div class="top"><div><span>Sector 54, Gurugram (fictional)</span><span>Mon–Sat 10 am – 8 pm · Emergency line open 24×7</span></div></div>
+<header><nav>
+  <a class="logo" href="#"><i>✦</i>BrightSmile</a>
+  <ul><li><a href="#treatments">Treatments</a></li><li><a href="#visit">Your visit</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <a class="btn" href="#book">Book appointment</a>
+</nav></header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="pill">● Same-day appointments available</span>
+    <h1>Gentle dentistry for the <span>whole family</span>.</h1>
+    <p>Painless root canals, clear aligners and implants, done by specialists using digital X-rays and sterilised single-use kits.</p>
+    <div class="row"><a class="btn" href="#book">Book a free check-up</a><a class="btn light" href="#treatments">View treatments</a></div>
+  </div>
+  <div class="pic">
+    <img src="../../img/dent1.jpg" alt="Bright, modern dental treatment room" width="700" height="700">
+    <div class="badge"><b>15 min</b>average wait time</div>
+  </div>
+</div>
+
+<div class="trust"><div>
+  <div><b>4</b><span>specialist dentists</span></div>
+  <div><b>Digital</b><span>low-radiation X-rays</span></div>
+  <div><b>EMI</b><span>on aligners &amp; implants</span></div>
+  <div><b>Cashless</b><span>insurance accepted</span></div>
+</div></div>
+
+<section id="treatments">
+  <h2>Treatments</h2>
+  <p class="sub">Clear prices before we start. No surprise bills.</p>
+  <div class="grid">
+    <div class="svc"><div class="ic">🦷</div><h3>Check-up &amp; cleaning</h3><p>Full exam, scaling and polishing in one 40-minute visit.</p><div class="from">From ₹999</div></div>
+    <div class="svc"><div class="ic">✨</div><h3>Clear aligners</h3><p>Invisible braces planned with a 3D scan. See your result before you start.</p><div class="from">From ₹65,000</div></div>
+    <div class="svc"><div class="ic">🔩</div><h3>Dental implants</h3><p>Permanent tooth replacement with a lifetime warranty on the implant.</p><div class="from">From ₹28,000</div></div>
+    <div class="svc"><div class="ic">💉</div><h3>Painless root canal</h3><p>Single-sitting RCT under rotary endodontics and local anaesthesia.</p><div class="from">From ₹4,500</div></div>
+    <div class="svc"><div class="ic">😁</div><h3>Teeth whitening</h3><p>Up to 8 shades brighter in one hour, in-clinic.</p><div class="from">From ₹7,999</div></div>
+    <div class="svc"><div class="ic">🧒</div><h3>Kids' dentistry</h3><p>A friendly paediatric dentist, fluoride and sealants.</p><div class="from">From ₹799</div></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="split">
+    <img src="../../img/dent2.jpg" alt="Dentist reviewing digital X-ray scans" loading="lazy">
+    <div>
+      <h2>What happens at your first visit</h2>
+      <p class="sub">About 45 minutes, start to finish.</p>
+      <ol class="steps">
+        <li><div><b>Digital scan &amp; X-ray</b><span>We see everything, using 90% less radiation than film.</span></div></li>
+        <li><div><b>Plan on screen</b><span>Your dentist walks you through the options and the costs.</span></div></li>
+        <li><div><b>Treatment or cleaning</b><span>Same day if you want it, or book a later slot.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="book">
+    <div>
+      <h2>Book an appointment</h2>
+      <p class="sub">Pick a slot. You'll get an SMS confirmation and a reminder the day before.</p>
+      <img src="../../img/dent3.jpg" alt="Patient during a dental check-up" loading="lazy" style="width:100%;border-radius:18px;aspect-ratio:16/10;object-fit:cover">
+    </div>
+    <form id="f">
+      <div class="ok" id="ok" role="status"></div>
+      <label>Full name<input name="n" required autocomplete="name"></label>
+      <label>Mobile<input name="p" required inputmode="tel" pattern="[0-9 +]{10,14}" placeholder="98xxx xxxxx" autocomplete="tel"></label>
+      <label>Treatment<select name="t"><option>Check-up &amp; cleaning</option><option>Tooth pain</option><option>Clear aligners</option><option>Implants</option><option>Whitening</option><option>Kids</option></select></label>
+      <label>Date<input type="date" name="d" required></label>
+      <div><label style="margin-bottom:6px">Time</label><div class="slots" id="slots"></div></div>
+      <button class="btn" type="submit">Confirm booking</button>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions patients ask</h2>
+  <details><summary>Does a root canal hurt?</summary><p>No more than a filling. We use local anaesthesia and rotary instruments, and most patients go back to work the same day.</p></details>
+  <details><summary>Do you accept insurance?</summary><p>Yes. We offer cashless treatment with most major insurers, and reimbursement paperwork for the rest.</p></details>
+  <details><summary>Is parking available?</summary><p>Free basement parking for patients, with a lift to the clinic.</p></details>
+</section>
+</main>
+<footer>BrightSmile is a fictional clinic. Website concept by <a href="../../">Harsh Rajput</a>, freelance web developer.</footer>
+<script>
+const times=["10:00","10:30","11:30","12:00","2:00","3:30","5:00","6:30","7:30"],taken=new Set(["11:30","3:30"]);let pick=null;
+const s=document.getElementById('slots');
+s.innerHTML=times.map(t=>`<button type="button" aria-pressed="false" ${taken.has(t)?'disabled':''}>${t}</button>`).join('');
+s.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));pick=b.textContent};
+const d=document.querySelector('[name=d]');d.min=new Date().toISOString().slice(0,10);
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const ok=document.getElementById('ok');
+if(!pick){ok.style.display='block';ok.textContent='Please pick a time slot.';return}
+const f=new FormData(e.target);ok.style.display='block';ok.textContent=`✓ Demo booking: ${f.get('n')}, ${f.get('t')} on ${f.get('d')} at ${pick}. (On a live site this sends an SMS + adds it to the clinic calendar.)`;e.target.reset();pick=null;s.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',false))};
+</script>
+</body>
+</html>
