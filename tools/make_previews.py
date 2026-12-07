@@ -29,7 +29,35 @@ LEADS = [
          address="Ground Floor, 40 A, C5B Block, Janakpuri, New Delhi 110058", phone="085279 35777",
          rating="4.9", reviews="177", accent="#7b4bd6",
          headline="Kind, careful dentistry in <span>C5B Janakpuri</span>.", maps="Anand Dental Care C5B Janakpuri"),
+    # batch 2 (2026-12-08): Dwarka physiotherapy
+    dict(slug="neurology-physio-dwarka", kind="physio", name="Neurology and Physiotherapy Clinic", sub="Sector 14, Dwarka", area="Dwarka",
+         address="Flat No. 676, Om Apartment, Sector 14, Pocket 2, near Gate No. 1, Dwarka, New Delhi", phone="099536 06662",
+         rating="5.0", reviews="951", accent="#2a6fdb",
+         headline="Move without <span>pain</span> again.", maps="Neurology and Physiotherapy clinic Om Apartment Sector 14 Dwarka"),
+    dict(slug="dr-mohit-physio", kind="physio", name="Dr Mohit Physiotherapy & Rehabilitation", sub="Sector 6, Dwarka", area="Sector 6, Dwarka",
+         address="79-A, Pocket 2, Sector 6 Dwarka, New Delhi 110075", phone="081307 85924",
+         rating="5.0", reviews="201", accent="#0f9d76",
+         headline="Recover faster, <span>stay active</span>.", maps="Dr Mohit Physiotherapy Rehabilitation Sector 6 Dwarka"),
+    dict(slug="ortho-neuro-physio", kind="physio", name="Ortho and Neuro Physiotherapy Clinic", sub="Dwarka Mor", area="Dwarka Mor",
+         address="RZ-137, Patel Garden, Block B, Sector 15 Dwarka, New Delhi 110059", phone="092532 61091",
+         rating="4.9", reviews="91", accent="#e0582a",
+         headline="Knee pain, back pain, <span>sports injuries</span>.", maps="Ortho and Neuro Physiotherapy Clinic Patel Garden Dwarka Mor"),
+    dict(slug="dwarka-physio-center", kind="physio", name="Dwarka Physiotherapy Center", sub="Dasarthpuri", area="Dasarthpuri",
+         address="B-42, Lane No. 7, Palam Dabri Road, Dasarthpuri, New Delhi", phone="098391 04671",
+         rating="5.0", reviews="125", accent="#7b4bd6",
+         headline="Expert physiotherapy near <span>Palam</span>.", maps="Dwarka Physiotherapy Center Dasarthpuri"),
+    dict(slug="dr-rajawat-physio", kind="physio", name="Dr Rajawat Physiotherapy & Rehabilitation Center", sub="Dwarka Mor", area="Dwarka Mor",
+         address="D-15, Sector 15, opposite Ravi Nursing Home, Dwarka Mor, New Delhi", phone="072176 47545",
+         rating="5.0", reviews="91", accent="#c2410c",
+         headline="Get back to the life you <span>love</span>.", maps="Dr rajawat physiotherapy and rehabilitation center Dwarka Mor"),
 ]
+
+PHYSIO_SERVICES = [("🦴", "Back & neck pain", "Relief for slip disc, sciatica, cervical and lower-back pain."),
+    ("🦵", "Knee & joint pain", "Arthritis, post-surgery rehab and joint mobility."),
+    ("⚽", "Sports injuries", "Sprains, ligament injuries and return-to-sport plans."),
+    ("🧠", "Neuro rehabilitation", "Recovery support after stroke, Bell's palsy and nerve conditions."),
+    ("🏋️", "Exercise therapy", "A personalised exercise plan you can follow at home."),
+    ("🏠", "Home visits", "Ask on WhatsApp whether home sessions are available in your area.")]
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">'
 
@@ -58,7 +86,7 @@ def clinic(L):
     wa = "91" + tel.lstrip("0")
     book = urllib.parse.quote(f"Hi {L['name']}, I'd like to book an appointment.")
     sub = f'<small>{html.escape(L["sub"])}</small>' if L.get("sub") else ""
-    services = [("🦷", "Check-ups & cleaning", "Routine exams, scaling and polishing for the whole family."),
+    services = PHYSIO_SERVICES if L["kind"] == "physio" else [("🦷", "Check-ups & cleaning", "Routine exams, scaling and polishing for the whole family."),
                 ("💉", "Root canal treatment", "Treatment for painful or infected teeth, done gently."),
                 ("😁", "Braces & aligners", "Orthodontic options to straighten teeth at any age."),
                 ("🔩", "Dental implants", "Fixed replacements for missing teeth."),
@@ -85,18 +113,18 @@ section{{max-width:1120px;margin:auto;padding:64px 20px}}h2{{font-size:clamp(28p
 .why{{background:#f4f8fb}}.why .grid div{{background:#fff;border-radius:18px;padding:24px}}.why b{{display:block;font-size:24px;color:var(--acc)}}
 .visit{{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:start}}.visit p{{margin-bottom:14px;color:#5a6b7d}}.visit b{{color:#10233a}}
 footer{{text-align:center;padding:28px 20px;color:#5a6b7d;font-size:14px;border-top:1px solid #e6edf3}}
-@media(max-width:820px){{.hero,.visit{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav .btn{{padding:10px 14px;font-size:14px}}}}
+@media(max-width:820px){{.hero,.visit{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav .btn{{padding:10px 14px;font-size:14px;flex:none}}.call span{{display:none}}.hero img{{aspect-ratio:4/3}}.logo{{font-size:17px}}}}
 </style></head><body>
 {banner(L)}
-<header><nav><div class="logo">{html.escape(L['name'])}{sub}</div><a class="btn" href="tel:{tel}">Call {html.escape(L['phone'])}</a></nav></header>
+<header><nav><div class="logo">{html.escape(L['name'])}{sub}</div><a class="btn call" href="tel:{tel}">Call<span> {html.escape(L['phone'])}</span></a></nav></header>
 <main>
 <div class="hero"><div>
 <span class="rt">★ {L['rating']} on Google · {L['reviews']} patient reviews</span>
 <h1>{L['headline']}</h1>
 <p class="lead">Rated {L['rating']}★ by {L['reviews']} patients on Google. Book your visit in one tap on WhatsApp, no waiting on hold.</p>
 <div class="row"><a class="btn g" href="https://wa.me/{wa}?text={book}">{WA_ICON} Book on WhatsApp</a><a class="btn o" href="#treatments">Treatments</a></div>
-</div><img src="../../img/dent1.jpg" alt="Dental treatment room" width="600" height="600"></div>
-<section id="treatments"><h2>Treatments</h2><div class="grid">{svc}</div></section>
+</div><img src="../../img/{"physio-hero" if L["kind"]=="physio" else "dent1"}.jpg" alt="{"Physiotherapist treating a patient" if L["kind"]=="physio" else "Dental treatment room"}" width="600" height="600"></div>
+<section id="treatments"><h2>{'What we treat' if L['kind']=='physio' else 'Treatments'}</h2><div class="grid">{svc}</div></section>
 <div class="why"><section><h2>Why patients choose us</h2><div class="grid">
 <div><b>★ {L['rating']}</b>Average Google rating across {L['reviews']} reviews</div>
 <div><b>Local</b>Right here in {html.escape(L['area'])}, easy to reach</div>
@@ -106,7 +134,7 @@ footer{{text-align:center;padding:28px 20px;color:#5a6b7d;font-size:14px;border-
 <p><b>Address</b><br>{html.escape(L['address'])}</p><p><b>Phone</b><br><a href="tel:{tel}">{html.escape(L['phone'])}</a></p>
 <a class="btn g" href="https://wa.me/{wa}?text={book}">{WA_ICON} Book on WhatsApp</a></div>
 <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q={urllib.parse.quote(L['maps'])}&output=embed"></iframe></section>
-</main><footer>Preview homepage designed by Harsh Rajput. Business details are from the public Google listing; the photos are stock placeholders.</footer>
+</main><footer>Preview homepage designed by Harsh Rajput. Name, address, phone and rating are from the public Google listing; services and photos are placeholders to be replaced with yours.</footer>
 <a class="wa" href="https://wa.me/{wa}?text={book}" aria-label="Book on WhatsApp">{WA_ICON}</a>
 </body></html>"""
 
@@ -153,7 +181,7 @@ footer{{text-align:center;padding:28px 20px;color:#8a8a86;font-size:14px;border-
 <a class="btn g" href="https://wa.me/{wa}?text={trial}">{WA_ICON} Claim on WhatsApp</a></div></section>
 <section class="visit" id="visit"><div><h2>Find us</h2><p><b>Address</b><br>{html.escape(L['address'])}</p><p><b>Phone</b><br><a href="tel:{tel}">{html.escape(L['phone'])}</a></p></div>
 <iframe title="Map" loading="lazy" src="https://www.google.com/maps?q={urllib.parse.quote(L['maps'])}&output=embed"></iframe></section>
-</main><footer>Preview homepage designed by Harsh Rajput. Business details are from the public Google listing; the photos are stock placeholders.</footer>
+</main><footer>Preview homepage designed by Harsh Rajput. Name, address, phone and rating are from the public Google listing; services and photos are placeholders to be replaced with yours.</footer>
 <a class="wa" href="https://wa.me/{wa}?text={trial}" aria-label="Book on WhatsApp">{WA_ICON}</a>
 </body></html>"""
 
@@ -161,5 +189,5 @@ footer{{text-align:center;padding:28px 20px;color:#8a8a86;font-size:14px;border-
 for L in LEADS:
     out = ROOT / "preview" / L["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(clinic(L) if L["kind"] == "clinic" else gym(L))
+    out.write_text(gym(L) if L["kind"] == "gym" else clinic(L))
     print("wrote", out.relative_to(ROOT))
