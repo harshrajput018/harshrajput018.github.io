@@ -50,6 +50,23 @@ LEADS = [
          address="D-15, Sector 15, opposite Ravi Nursing Home, Dwarka Mor, New Delhi", phone="072176 47545",
          rating="5.0", reviews="91", accent="#c2410c",
          headline="Get back to the life you <span>love</span>.", maps="Dr rajawat physiotherapy and rehabilitation center Dwarka Mor"),
+    # batch 3 (2026-12-08): Gurugram interior designers
+    dict(slug="house-of-chimera", kind="interior", name="House of Chimera", sub="Interior Designer Company", area="Sector 103, Gurugram",
+         address="Farm No 1, 80/4/2, Northern Peripheral Road, Sector 103, Gurugram, Haryana 122006", phone="094164 41644",
+         rating="4.8", reviews="45", accent="#b08d57",
+         headline="Interiors that feel like <em>home</em>.", maps="House Of Chimera Pvt Ltd Sector 103 Gurugram"),
+    dict(slug="designs-by-sanvi", kind="interior", name="Designs By Sanvi", sub="Interior Designer, Gurgaon", area="Sector 49, Gurugram",
+         address="3rd Floor, Tower A, Spaze iTech Park, Sohna Road, Sector 49, Gurugram, Haryana 122018", phone="095822 28698",
+         rating="4.9", reviews="189", accent="#9a6b4f",
+         headline="Spaces designed around <em>you</em>.", maps="Designs By Sanvi Spaze iTech Park Gurugram"),
+    dict(slug="maa-interior", kind="interior", name="Maa Interior", sub="Interior Designer, Sohna Road", area="Sector 38, Gurugram",
+         address="JMD Garden, Badshahpur Sohna Road, Islampur Village, Sector 38, Gurugram, Haryana 122018", phone="096938 15300",
+         rating="4.9", reviews="248", accent="#6f7d5c",
+         headline="Beautiful homes, <em>built right</em>.", maps="Maa interior JMD Garden Sohna Road Gurugram"),
+    dict(slug="paimaish-interior", kind="interior", name="Paimaish Interior Designer", sub="Gurgaon", area="Sector 44, Gurugram",
+         address="Kanhai Road, near HDFC Bank ATM, Sector 44, Gurugram, Haryana 122003", phone="081782 17702",
+         rating="5.0", reviews="116", accent="#8a5a44",
+         headline="Thoughtful interiors for <em>modern living</em>.", maps="Paimaish Interior Designer Gurgaon Sector 44"),
 ]
 
 PHYSIO_SERVICES = [("🦴", "Back & neck pain", "Relief for slip disc, sciatica, cervical and lower-back pain."),
@@ -186,8 +203,70 @@ footer{{text-align:center;padding:28px 20px;color:#8a8a86;font-size:14px;border-
 </body></html>"""
 
 
+def interior(L):
+    tel = L["phone"].replace(" ", "")
+    wa = "91" + tel.lstrip("0")
+    ask = urllib.parse.quote(f"Hi {L['name']}, I'd like a free consultation for my home interiors.")
+    svc = [("Full home interiors", "Concept to handover for apartments, villas and builder floors."),
+           ("Modular kitchens & wardrobes", "Made-to-measure storage that fits the way you live."),
+           ("Living & bedroom design", "Layouts, lighting, furniture and finishes that work together."),
+           ("Office & commercial", "Workspaces and showrooms that reflect your brand.")]
+    sv = "".join(f'<div class="s"><span>0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(svc))
+    steps = "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in [
+        ("Free consultation", "Share your floor plan and ideas on WhatsApp or a site visit."),
+        ("Design & 3D views", "See your space before a single wall is touched."),
+        ("Execution", "Our team handles materials, carpentry and finishing."),
+        ("Handover", "A finished home, on schedule.")])
+    sub = f'<small>{html.escape(L["sub"])}</small>' if L.get("sub") else ""
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>{html.escape(L['name'])} · {html.escape(L['area'])} (website preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{common_css(L['accent'])}
+body{{background:#f6f2ec;color:#2b2520}}
+header{{position:sticky;top:0;z-index:5;background:rgba(246,242,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e4dcd0}}
+nav{{max-width:1180px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}}
+.logo{{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;line-height:1}}.logo small{{display:block;font-family:"Plus Jakarta Sans";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a6e62;margin-top:4px}}
+.btn{{display:inline-flex;align-items:center;gap:8px;background:#2b2520;color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;font-size:14px;letter-spacing:.04em;flex:none}}
+.btn.g{{background:#1fae54}}.btn.o{{background:transparent;color:#2b2520;box-shadow:inset 0 0 0 1.5px #2b2520}}
+.hero{{max-width:1180px;margin:auto;padding:56px 20px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}}
+.rt{{font-size:14px;font-weight:600;color:var(--acc);letter-spacing:.03em}}
+h1{{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6.5vw,80px);line-height:1;margin:16px 0 20px}}h1 em{{color:var(--acc)}}
+.lead{{color:#6b6157;font-size:18px;max-width:44ch;margin-bottom:28px}}.row{{display:flex;gap:12px;flex-wrap:wrap}}
+.hero img{{width:100%;aspect-ratio:5/4;object-fit:cover}}
+section{{max-width:1180px;margin:auto;padding:72px 20px}}h2{{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4.6vw,52px);margin-bottom:30px}}
+.grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e4dcd0;border:1px solid #e4dcd0}}.s{{background:#fbf8f3;padding:28px}}
+.s span{{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--acc)}}.s h3{{font-size:17px;margin:8px 0 6px}}.s p{{color:#6b6157;font-size:15px}}
+.gal{{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}}.gal img{{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}}
+.note{{font-size:13px;color:#8a7e72;margin-top:10px}}
+ol{{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}}ol li{{counter-increment:s;border-top:1.5px solid #2b2520;padding-top:16px}}
+ol li::before{{content:"0" counter(s);font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--acc);display:block}}ol b{{display:block}}ol span{{color:#6b6157;font-size:15px}}
+.visit{{display:grid;grid-template-columns:1fr 1.2fr;gap:28px}}.visit p{{color:#6b6157;margin-bottom:14px}}.visit b{{color:#2b2520}}
+footer{{text-align:center;padding:28px 20px;color:#8a7e72;font-size:14px;border-top:1px solid #e4dcd0}}
+@media(max-width:860px){{.hero,.gal,.visit{{grid-template-columns:1fr}}.grid,ol{{grid-template-columns:1fr 1fr}}.call span{{display:none}}.logo{{font-size:21px}}.hero img{{aspect-ratio:4/3}}}}
+@media(max-width:520px){{.grid,ol{{grid-template-columns:1fr}}}}
+</style></head><body>
+{banner(L)}
+<header><nav><div class="logo">{html.escape(L['name'])}{sub}</div><a class="btn call" href="tel:{tel}">Call<span> {html.escape(L['phone'])}</span></a></nav></header>
+<main>
+<div class="hero"><div><span class="rt">★ {L['rating']} on Google · {L['reviews']} client reviews</span>
+<h1>{L['headline']}</h1>
+<p class="lead">Interior design and execution in {html.escape(L['area'])}. Rated {L['rating']}★ by {L['reviews']} clients on Google. Start with a free consultation on WhatsApp.</p>
+<div class="row"><a class="btn g" href="https://wa.me/{wa}?text={ask}">{WA_ICON} Free consultation</a><a class="btn o" href="#work">See projects</a></div></div>
+<img src="../../img/int1.jpg" alt="Warm, modern living room interior" width="700" height="560"></div>
+<section><h2>What we design</h2><div class="grid">{sv}</div></section>
+<section id="work"><h2>Recent spaces</h2><div class="gal"><img src="../../img/int2.jpg" alt="Living room with gallery wall" loading="lazy"><img src="../../img/int3.jpg" alt="Neutral living room with sectional sofa" loading="lazy"></div>
+<p class="note">Placeholder photos: your real project photos go here.</p></section>
+<section><h2>How it works</h2><ol>{steps}</ol></section>
+<section class="visit"><div><h2>Visit our studio</h2><p><b>Address</b><br>{html.escape(L['address'])}</p><p><b>Phone</b><br><a href="tel:{tel}">{html.escape(L['phone'])}</a></p>
+<a class="btn g" href="https://wa.me/{wa}?text={ask}">{WA_ICON} Chat on WhatsApp</a></div>
+<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q={urllib.parse.quote(L['maps'])}&output=embed"></iframe></section>
+</main><footer>Preview homepage designed by Harsh Rajput. Name, address, phone and rating are from the public Google listing; services and photos are placeholders to be replaced with yours.</footer>
+<a class="wa" href="https://wa.me/{wa}?text={ask}" aria-label="Chat on WhatsApp">{WA_ICON}</a>
+</body></html>"""
+
+
 for L in LEADS:
     out = ROOT / "preview" / L["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(gym(L) if L["kind"] == "gym" else clinic(L))
+    out.write_text({"gym": gym, "interior": interior}.get(L["kind"], clinic)(L))
     print("wrote", out.relative_to(ROOT))
